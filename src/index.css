@@ -1,0 +1,262 @@
+/* ─── Google Fonts ─────────────────────────────────────────────── */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@400;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /* ─── Design Tokens ─────────────────────────────────────────── */
+  :root {
+    /* Backgrounds */
+    --bg-page:       #faf7f2;   /* warm white — body background    */
+    --bg-section:    #f5f0e8;   /* alt section background          */
+    --bg-card:       #f2ebe0;   /* card surface                    */
+    --bg-elevated:   #ede3d4;   /* sidebar, modals, elevated cards */
+    --bg-input:      #e8ddd0;   /* form input background           */
+
+    /* Borders */
+    --border-light:  #ddd0bc;   /* subtle dividers                 */
+    --border-medium: #c8b89a;   /* form borders, card outlines     */
+
+    /* Text */
+    --text-primary:   #1e1209;  /* espresso — headings, nav        */
+    --text-secondary: #3d2b1f;  /* warm dark brown — body text     */
+    --text-muted:     #5e4738;  /* captions, hints                 */
+    --text-disabled:  #8c7362;  /* disabled states                 */
+
+    /* Accents */
+    --color-terra:    #c4622d;  /* terracotta CTA                  */
+    --color-terra-hv: #a8522a;  /* terracotta hover                */
+    --color-sage:     #5f8a6f;  /* sage green success/secondary    */
+    --color-sage-hv:  #4a7059;  /* sage hover                      */
+    --color-gold:     #c9a227;  /* warm gold highlights            */
+    --color-teal:     #2a6b6b;  /* deep teal links                 */
+    --color-danger:   #b54040;  /* clay red error                  */
+  }
+
+  /* ─── Resets ────────────────────────────────────────────────── */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background-color: var(--bg-page);
+    color: var(--text-primary);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Headings — elegant serif touch */
+  h1, h2, h3 {
+    font-family: 'Playfair Display', Georgia, serif;
+    color: var(--text-primary);
+    line-height: 1.25;
+  }
+
+  h4, h5, h6 {
+    font-family: 'Inter', system-ui, sans-serif;
+    font-weight: 600;
+    color: var(--text-primary);
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar       { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg-card); }
+  ::-webkit-scrollbar-thumb { background: var(--border-medium); border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--color-terra); }
+
+  /* Selection */
+  ::selection { background: #c4622d; color: #fff; }
+
+  /* Focus */
+  *:focus-visible { outline: 2px solid var(--color-terra); outline-offset: 2px; }
+
+  /* Links */
+  a { color: inherit; text-decoration: none; }
+}
+
+/* ─── Component System ─────────────────────────────────────────── */
+@layer components {
+
+  /* ── Cards ── */
+  .card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-light);
+    border-radius: 16px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .card:hover { border-color: var(--border-medium); }
+
+  .card-elevated {
+    background: var(--bg-elevated);
+    border: 1px solid var(--border-light);
+    border-radius: 16px;
+  }
+
+  /* ── Buttons ── */
+  .btn-primary {
+    background: var(--color-terra);
+    color: #fff;
+    font-weight: 600;
+    padding: 0.625rem 1.5rem;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s, box-shadow 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .btn-primary:hover:not(:disabled) {
+    background: var(--color-terra-hv);
+    box-shadow: 0 4px 16px rgba(196, 98, 45, 0.30);
+  }
+  .btn-primary:active:not(:disabled)  { transform: scale(0.97); }
+  .btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }
+
+  .btn-secondary {
+    background: var(--bg-elevated);
+    color: var(--text-secondary);
+    font-weight: 600;
+    padding: 0.625rem 1.5rem;
+    border-radius: 10px;
+    border: 1px solid var(--border-medium);
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s, transform 0.1s;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .btn-secondary:hover:not(:disabled) {
+    background: var(--border-light);
+    color: var(--text-primary);
+  }
+  .btn-secondary:active:not(:disabled) { transform: scale(0.97); }
+  .btn-secondary:disabled { opacity: 0.5; cursor: not-allowed; }
+
+  .btn-accent {
+    background: var(--color-sage);
+    color: #fff;
+    font-weight: 600;
+    padding: 0.625rem 1.5rem;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+    transition: background 0.2s, box-shadow 0.2s, transform 0.1s;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .btn-accent:hover:not(:disabled) {
+    background: var(--color-sage-hv);
+    box-shadow: 0 4px 16px rgba(95, 138, 111, 0.30);
+  }
+  .btn-accent:active:not(:disabled)  { transform: scale(0.97); }
+  .btn-accent:disabled { opacity: 0.5; cursor: not-allowed; }
+
+  .btn-danger {
+    background: rgba(181, 64, 64, 0.12);
+    color: var(--color-danger);
+    font-weight: 600;
+    padding: 0.625rem 1.5rem;
+    border-radius: 10px;
+    border: 1px solid rgba(181, 64, 64, 0.30);
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s, transform 0.1s;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .btn-danger:hover:not(:disabled) { background: var(--color-danger); color: #fff; }
+  .btn-danger:active:not(:disabled) { transform: scale(0.97); }
+
+  /* ── Inputs ── */
+  .input {
+    width: 100%;
+    background: var(--bg-input);
+    border: 1.5px solid var(--border-medium);
+    border-radius: 10px;
+    padding: 0.625rem 1rem;
+    color: var(--text-primary);
+    font-size: 0.9rem;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .input::placeholder     { color: var(--text-muted); }
+  .input:focus            { outline: none; border-color: var(--color-terra); box-shadow: 0 0 0 3px rgba(196, 98, 45, 0.15); }
+  .input:disabled         { opacity: 0.6; cursor: not-allowed; }
+
+  .label {
+    display: block;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 0.375rem;
+    letter-spacing: 0.01em;
+  }
+
+  /* ── Badges ── */
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.2rem 0.625rem;
+    border-radius: 999px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+  }
+
+  /* ── Section / page title ── */
+  .section-title {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--text-primary);
+  }
+
+  /* ── Gradient text (terracotta) ── */
+  .gradient-text {
+    background: linear-gradient(135deg, var(--color-terra), var(--color-gold));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* ── Glow (terracotta) ── */
+  .glow { box-shadow: 0 0 28px -4px rgba(196, 98, 45, 0.40); }
+
+  /* ── Skeleton loader ── */
+  .skeleton {
+    background: linear-gradient(90deg, var(--bg-card) 25%, var(--bg-elevated) 50%, var(--bg-card) 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+    border-radius: 8px;
+  }
+
+  /* ── Divider ── */
+  .divider {
+    border: none;
+    border-top: 1px solid var(--border-light);
+  }
+}
+
+/* ─── Utilities ────────────────────────────────────────────────── */
+@layer utilities {
+  .animate-fade-in { animation: fadeIn 0.35s ease-in-out; }
+  .animate-slide-up { animation: slideUp 0.35s ease-out; }
+
+  @keyframes fadeIn  { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes slideUp { from { transform: translateY(16px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+  @keyframes shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+
+  /* Text color utilities using CSS vars */
+  .text-page-primary   { color: var(--text-primary); }
+  .text-page-secondary { color: var(--text-secondary); }
+  .text-page-muted     { color: var(--text-muted); }
+
+  /* Background utilities */
+  .bg-page     { background: var(--bg-page); }
+  .bg-card-bg  { background: var(--bg-card); }
+  .bg-elevated { background: var(--bg-elevated); }
+}
